@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EduNest - Admission</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f3ef;
+            color: #172b46;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            background: #101b32;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo span {
+            color: #ffad60;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .navbar a:hover {
+            color: #ffad60;
+        }
+
+        /* HERO BANNER */
+
+        .hero {
+            min-height: 350px;
+            padding: 65px 9%;
+            background: linear-gradient(120deg, #15243e, #344e70);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            color: #ffb979;
+            letter-spacing: 4px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin: 18px 0;
+            color: white;
+        }
+
+        .hero p {
+            color: #dbe4f0;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: #f4a261;
+            color: #172b46;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        .hero-btn:hover {
+            background: white;
+        }
+
+        .hero-circle {
+            width: 220px;
+            height: 220px;
+            border: 25px solid rgba(255,255,255,0.08);
+            border-radius: 50%;
+            margin-right: 50px;
+        }
+
+        /* REGISTRATION SECTION */
+
+        .registration {
+            padding: 65px 15px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading span {
+            color: #d97735;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .heading h2 {
+            font-size: 32px;
+            margin: 12px 0;
+            color: #172b46;
+        }
+
+        .heading p {
+            color: #718096;
+        }
+
+        /* FORM CARD */
+
+        .form-card {
+            background: white;
+            max-width: 850px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.09);
+            border-top: 5px solid #e99a56;
+        }
+
+        .form-top {
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-top h3 {
+            font-size: 21px;
+            color: #172b46;
+        }
+
+        .form-top p {
+            color: #8993a2;
+            margin-top: 7px;
+            font-size: 14px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 23px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #34465e;
+        }
+
+        .field input,
+        .field select {
+            padding: 14px;
+            border: 1px solid #dce2e9;
+            border-radius: 7px;
+            background: #f9fafb;
+            font-size: 14px;
+            width: 100%;
+            outline: none;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: #e99a56;
+            box-shadow: 0 0 0 3px #fff0e2;
+            background: white;
+        }
+
+        /* BUTTONS */
+
+        .button-area {
+            margin-top: 30px;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 25px;
+        }
+
+        .button-area p {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        button {
+            border: none;
+            padding: 14px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .submit-btn {
+            background: #e99a56;
+            color: #172b46;
+        }
+
+        .submit-btn:hover {
+            background: #d97735;
+            color: white;
+        }
+
+        .reset-btn {
+            background: #e9edf2;
+            color: #34465e;
+        }
+
+        .reset-btn:hover {
+            background: #d5dce5;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #101b32;
+            color: white;
+            padding: 35px 15px;
+            text-align: center;
+        }
+
+        footer h2 {
+            margin-bottom: 12px;
+        }
+
+        footer span {
+            color: #ffad60;
+        }
+
+        footer p {
+            color: #bdc9d9;
+            margin: 9px;
+            font-size: 14px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 700px) {
+
+            .navbar {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .navbar a {
+                display: inline-block;
+                margin: 7px;
+            }
+
+            .hero {
+                padding: 45px 7%;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero-circle {
+                display: none;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card {
+                padding: 25px 18px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <div class="logo">EDU<span>PORTAL.</span></div>
+
+    <div>
+        <a href="index.html">Home</a>
+        <a href="students.html">Students</a>
+        <a href="register.html">Admission</a>
+        <a href="marks.html">Results</a>
+    </div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-tag">WELCOME TO EDU PORTAL</div>
+
+        <h1>Your Future Begins With Us.</h1>
+
+        <p>
+            Every great journey starts with a single step.
+            Register today and take your first step towards
+            a successful academic future.
+        </p>
+
+        <a href="#admission" class="hero-btn">
+            Apply for Admission →
+        </a>
+
+    </div>
+
+    <div class="hero-circle"></div>
+
+</section>
+
+<!-- REGISTRATION -->
+
+<section class="registration" id="admission">
+
+    <div class="heading">
+
+        <span>STUDENT ADMISSION</span>
+
+        <h2>Join Our Academic Community</h2>
+
+        <p>Complete the form below to register as a student.</p>
+
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-top">
+
+            <h3>Personal Information</h3>
+
+            <p>Please enter your correct details in all fields.</p>
+
+        </div>
+
+        <form id="registerForm">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Full Name</label>
+                    <input type="text" id="name"
+                    placeholder="Enter your full name" required>
+                </div>
+
+                <div class="field">
+                    <label>Roll Number</label>
+                    <input type="text" id="roll"
+                    placeholder="Enter roll number" required>
+                </div>
+
+                <div class="field">
+                    <label>Email Address</label>
+                    <input type="email" id="email"
+                    placeholder="Enter email address" required>
+                </div>
+
+                <div class="field">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone"
+                    placeholder="Enter phone number"
+                    pattern="[0-9]{10}" maxlength="10" required>
+                </div>
+
+                <div class="field">
+                    <label>Gender</label>
+                    <select id="gender" required>
+                        <option value="">Select Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Department</label>
+                    <select id="course" required>
+                        <option value="">Select Department</option>
+                        <option>CSE</option>
+                        <option>IT</option>
+                        <option>ECE</option>
+                        <option>EEE</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="button-area">
+
+                <p>✓ Make sure all the information is correct before submitting.</p>
+
+                <div class="buttons">
+
+                    <button type="reset" class="reset-btn">
+                        Clear Form
+                    </button>
+
+                    <button type="submit" class="submit-btn">
+                        Submit Registration →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>EDU<span>PORTAL.</span></h2>
+
+    <p>Learn Today. Lead Tomorrow.</p>
+
+    <p>Student Management System | © 2026 All Rights Reserved</p>
+
+</footer>
+
+<!-- REGISTRATION STORAGE -->
+
+<script>
+
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let student = {
+
+        name: document.getElementById("name").value.trim(),
+        roll: document.getElementById("roll").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        gender: document.getElementById("gender").value,
+        course: document.getElementById("course").value
+
+    };
+
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    if (students.some(s =>
+        s.roll.toLowerCase() === student.roll.toLowerCase())) {
+
+        alert("This roll number is already registered!");
+        return;
+
+    }
+
+    students.push(student);
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    alert("Student Registration Successful!");
+
+    window.location.href = "marks.html?roll=" +
+        encodeURIComponent(student.roll);
+
+});
+
+</script>
+
+</body>
+</html>
